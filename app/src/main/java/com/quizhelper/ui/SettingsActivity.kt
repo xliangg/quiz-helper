@@ -1,5 +1,6 @@
 package com.quizhelper.ui
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -16,6 +17,7 @@ import com.quizhelper.ai.ProviderPresets
 import com.quizhelper.ai.QuizClient
 import com.quizhelper.core.Prefs
 import com.quizhelper.databinding.ActivitySettingsBinding
+import com.quizhelper.knowledge.KnowledgeRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -46,6 +48,15 @@ class SettingsActivity : AppCompatActivity() {
         binding.btnTest.setOnClickListener { testConnection() }
         binding.btnClear.setOnClickListener { confirmClear() }
         binding.btnEye.setOnClickListener { toggleEye() }
+        binding.btnManageKnowledge.setOnClickListener {
+            startActivity(Intent(this, KnowledgeActivity::class.java))
+        }
+        binding.btnClearKnowledge.setOnClickListener { confirmClearKnowledge() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateKbStats()
     }
 
     private fun setupProviderSpinner() {
@@ -67,8 +78,13 @@ class SettingsActivity : AppCompatActivity() {
         binding.etMaxEdge.setText(Prefs.maxEdge.toString())
         binding.etQuality.setText(Prefs.jpegQuality.toString())
         binding.cbThinking.isChecked = Prefs.thinkingEnabled
+        binding.cbRagAlways.isChecked = Prefs.ragAlways
+        binding.cbRagLongPress.isChecked = Prefs.ragLongPress
+        binding.cbRagCites.isChecked = Prefs.ragShowCites
+        binding.etRagTopK.setText(Prefs.ragTopK.toString())
         onProviderSelected(idx)
         updateKeyHint()
+        updateKbStats()
     }
 
     private fun onProviderSelected(pos: Int) {
@@ -94,8 +110,35 @@ class SettingsActivity : AppCompatActivity() {
         Prefs.jpegQuality =
             binding.etQuality.text.toString().toIntOrNull()?.coerceIn(50, 95) ?: 80
         Prefs.thinkingEnabled = binding.cbThinking.isChecked
+        Prefs.ragAlways = binding.cbRagAlways.isChecked
+        Prefs.ragLongPress = binding.cbRagLongPress.isChecked
+        Prefs.ragShowCites = binding.cbRagCites.isChecked
+        Prefs.ragTopK = binding.etRagTopK.text.toString().toIntOrNull() ?: 4
         updateKeyHint()
         Toast.makeText(this, "已保存", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun updateKbStats() {
+        scope.launch {
+            val stats = withContext(Dispatchers.IO) { KnowledgeRepository.stats() }
+            binding.tvKbStats.text =
+                "知识库：${stats.docs} 份资料 · ${stats.chunks} 段 · 启用 ${stats.enabledDocs} 份"
+        }
+    }
+
+    private fun confirmClearKnowledge() {
+        AlertDialog.Builder(this)
+            .setTitle("清空知识库")
+            .setMessage("将删除全部参考资料与索引，不可恢复。确定？")
+            .setPositiveButton("清空") { _, _ ->
+                scope.launch {
+                    withContext(Dispatchers.IO) { KnowledgeRepository.clearAll() }
+                    updateKbStats()
+                    Toast.makeText(this@SettingsActivity, "知识库已清空", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("取消", null)
+            .show()
     }
 
     private fun testConnection() {

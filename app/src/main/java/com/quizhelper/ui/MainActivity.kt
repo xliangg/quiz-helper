@@ -22,6 +22,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnOpenSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+        binding.btnKnowledge.setOnClickListener {
+            startActivity(Intent(this, KnowledgeActivity::class.java))
+        }
         updatePermissionUI()
     }
 

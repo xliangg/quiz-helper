@@ -60,6 +60,26 @@ object Prefs {
         get() = sp.getBoolean(KEY_THINKING, false)
         set(v) = sp.edit().putBoolean(KEY_THINKING, v).apply()
 
+    /** 点球时是否总是带资料检索（默认关：先给快答案，需要时再查）。 */
+    var ragAlways: Boolean
+        get() = sp.getBoolean(KEY_RAG_ALWAYS, false)
+        set(v) = sp.edit().putBoolean(KEY_RAG_ALWAYS, v).apply()
+
+    /** 长按悬浮球是否走带资料流程（默认开）。 */
+    var ragLongPress: Boolean
+        get() = sp.getBoolean(KEY_RAG_LONG_PRESS, true)
+        set(v) = sp.edit().putBoolean(KEY_RAG_LONG_PRESS, v).apply()
+
+    /** 检索返回的片段数，1~8。 */
+    var ragTopK: Int
+        get() = sp.getInt(KEY_RAG_TOP_K, 4).coerceIn(1, 8)
+        set(v) = sp.edit().putInt(KEY_RAG_TOP_K, v.coerceIn(1, 8)).apply()
+
+    /** 答案卡片是否展示「依据出处」。 */
+    var ragShowCites: Boolean
+        get() = sp.getBoolean(KEY_RAG_SHOW_CITES, true)
+        set(v) = sp.edit().putBoolean(KEY_RAG_SHOW_CITES, v).apply()
+
     var maxEdge: Int
         get() = sp.getInt(KEY_MAX_EDGE, 1280)
         set(v) = sp.edit().putInt(KEY_MAX_EDGE, v).apply()
@@ -95,6 +115,10 @@ object Prefs {
     private const val KEY_OVERLAY_GRANTED = "overlay_granted"
     private const val KEY_CAPTURE_GRANTED = "capture_granted"
     private const val KEY_THINKING = "thinking_enabled"
+    private const val KEY_RAG_ALWAYS = "rag_always"
+    private const val KEY_RAG_LONG_PRESS = "rag_long_press"
+    private const val KEY_RAG_TOP_K = "rag_top_k"
+    private const val KEY_RAG_SHOW_CITES = "rag_show_cites"
 
     const val DEFAULT_SYS_PROMPT =
         "你是答题助手。用户会发来一张题目截图，请阅读题目与选项，给出最可能的答案，并用简洁中文解析。" +

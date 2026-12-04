@@ -134,6 +134,61 @@
             android:layout_height="wrap_content" />
 
         <TextView
+            android:text="参考资料（知识库）"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <CheckBox
+            android:id="@+id/cbRagAlways"
+            android:text="总是带资料（先读题再检索，约慢 2~3 秒）"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <CheckBox
+            android:id="@+id/cbRagLongPress"
+            android:text="长按悬浮球 0.4 秒 = 带资料重答（平时点球保持快速）"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <CheckBox
+            android:id="@+id/cbRagCites"
+            android:text="答案卡片显示依据出处"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <EditText
+            android:id="@+id/etRagTopK"
+            android:hint="检索片段数（1-8，默认 4）"
+            android:inputType="number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tvKbStats"
+            android:text="知识库：0 份资料 · 0 段"
+            android:textSize="13sp"
+            android:layout_marginTop="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btnManageKnowledge"
+            android:text="管理知识库"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btnClearKnowledge"
+            android:text="清空知识库"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
             android:text="连通测试"
             android:textSize="16sp"
             android:textStyle="bold"

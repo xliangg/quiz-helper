@@ -3,4 +3,5 @@
     <string name="start_ball">启动悬浮球</string>
     <string name="stop_ball">停止悬浮球</string>
     <string name="open_settings">设置（模型 / 密钥）</string>
+    <string name="open_knowledge">参考资料（知识库）</string>
 </resources>

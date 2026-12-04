@@ -34,6 +34,12 @@
             android:theme="@style/Theme.QuizHelper" />
 
         <activity
+            android:name=".ui.KnowledgeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.QuizHelper"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".capture.CapturePermissionActivity"
             android:exported="false"
             android:theme="@style/Theme.QuizHelper.Transparent"

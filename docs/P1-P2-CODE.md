@@ -5066,7 +5066,8 @@ adb logcat -s QuizCapture QuizClient
 | v0.2.0 | 2026-12-04 | P1+P2 知识库检索、P3 卡片重答与长按球；本文档同步到 P3 | `quiz-helper-v0.2.0.apk`（12.2 MB） |
 
 - 仓库：<https://github.com/xliangg/quiz-helper>
-- 标签：`v0.2.0`，对应提交见 `git log -1 --oneline`
+- 标签：`v0.2.0` → 提交 `ee463eb`（feat: v0.2.0 知识库检索 + 卡片重答与长按悬浮球）
+- Release：<https://github.com/xliangg/quiz-helper/releases/tag/v0.2.0>
 - 正式包使用 `keystore.properties` 指向的证书（CN=xliangg），v2 签名；覆盖安装必须与旧版同签名
 
 ---
